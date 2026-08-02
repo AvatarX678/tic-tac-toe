@@ -1,0 +1,35 @@
+.cube{
+    box-sizing: border-box;
+    border: 1px solid black;
+    font-size: 40px;
+    display: flex;
+    justify-content: center;
+
+}
+#game{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    width: 150px;
+    height: 150px;
+    border: 2px solid black;;
+}
+#input{
+    width: 250px;
+    height: 160px;
+}
+body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color:gray;
+}
+#content{
+    margin-top: 150px;
+    margin-bottom: 20px;
+}
+button{
+    height: 30px;
+    width: 100px;
+    border-radius: 8px;
+}
