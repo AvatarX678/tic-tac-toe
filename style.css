@@ -1,36 +1,62 @@
-.cube{
-    box-sizing: border-box;
-    border: 1px solid black;
-    font-size: 40px;
-    display: flex;
-    justify-content: center;
+/* CSS Reset*/
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
 
+/* Tic Tac Toe Grid Layout & Styling */
+#game {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 150px;
+  height: 150px;
+  border: 2px solid black;
 }
-#game{
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    width: 150px;
-    height: 150px;
-    border: 2px solid black;;
+.cube {
+  box-sizing: border-box;
+  border: 1px solid black;
+  font-size: 40px;
+  display: flex;
+  justify-content: center;
 }
-#input{
-    width: 250px;
-    height: 160px;
+
+#input {
+  width: 300px;
+  height: 230px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 2.1rem;
+	transform: translate(-50%, -50%);
 }
-body{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background-color:rgba(185, 177, 177, 0.329);
+body {
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(185, 177, 177, 0.329);
+  width: 100vw;
+  height: 100vh;
 }
-#content{
-    margin-top: 150px;
-    margin-bottom: 20px;
+#content {
+  margin-top: 150px;
+  margin-bottom: 20px;
 }
-button{
-    height: 30px;
-    width: 100px;
-    border-radius: 8px;
-    cursor: pointer;
+button {
+  height: 30px;
+  width: 100px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Form Styling */
+.start-game-btn {
+  height: fit-content;
+  width: fit-content;
+  display: flex;
+  justify-self: center;
+  padding: 0.5rem 1.2rem;
+  margin-top: 2rem;
 }
