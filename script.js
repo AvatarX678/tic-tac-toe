@@ -118,21 +118,24 @@ const checkwinning = () => {
         return;
       } else if (gameboard.board[(a, b, c)] === "X") {
         alert(`Congratulations ${currentplayer.pname()}, you won!
-Please click play game to play again!`);
+Please click play game button to play again!`);
         winning = currentplayer;
         disable = true;
+        cube.innerText = "";
         return { winning };
       } else {
         alert(`Congratulations ${currentplayer.pname()}, you won!
-Please click play game to play again!`);
+Please click play game button to play again!`);
         winning = currentplayer;
         disable = true;
+cube.innerText = "";
         return { winning };
       }
     }
   }
   if (gameboard.board.every((item) => item !== "")) {
-    alert(`DRAW`);
+    alert(`This is a DRAW!
+Please click play game button to play again!`);
     disable = true;
     winning = "DRAW";
   }
@@ -198,16 +201,3 @@ document.querySelector(".form-area").addEventListener("submit", (e) => {
 
   document.querySelector(".form-area").replaceChildren();
 });
-
-const playangain = () => {
-  const form = document.getElementById("name");
-  if (winning !== "") {
-    form.reset();
-    winning = "";
-    const cube = document.querySelectorAll(".cube").forEach((cube) => {
-      cube.textContent = "";
-    });
-    gameboard.board.fill("");
-    disable = false;
-  }
-};
