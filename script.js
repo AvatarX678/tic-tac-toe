@@ -52,15 +52,33 @@ document.querySelector(".play-btn").addEventListener("click", () => {
   input2.setAttribute("placeholder", "Enter player 2 name");
   fieldset2.append(label2, input2);
 
-  // Button
-  const button = document.createElement("button");
-  button.innerText = "Play!";
-  button.classList.add("start-game-btn");
-  button.setAttribute("type", "submit");
-  dialog.appendChild(button);
+  // Buttons Container
+  const buttonsContainer = document.createElement("div");
+  buttonsContainer.classList.add("buttons-container");
+
+  const submitButton = document.createElement("button");
+  submitButton.innerText = "Play!";
+  submitButton.classList.add("start-game-btn");
+  submitButton.setAttribute("type", "submit");
+
+  const cancelButton = document.createElement("button");
+  cancelButton.innerText = "Cancel";
+  cancelButton.classList.add("cancel-form-btn");
+  cancelButton.setAttribute("type", "button");
+
+  buttonsContainer.append(cancelButton, submitButton)
+
+  dialog.appendChild(buttonsContainer);
 
   document.querySelector(".form-area").appendChild(form);
 });
+
+// Cancel button event listener
+document.querySelector(".form-area").addEventListener("click", (e) => {
+  if(e.target.matches(".cancel-form-btn")) {
+    document.querySelector(".form-area").replaceChildren();
+  }
+})
 
 const gameboard = (() => {
   let board = ["", "", "", "", "", "", "", "", ""];

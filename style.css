@@ -7,7 +7,7 @@
 
 /* Utilities */
 fieldset {
-	border: none;
+  border: none;
 }
 
 button {
@@ -28,7 +28,7 @@ body {
 }
 
 .play-btn {
-	padding: 0.2rem 1.4rem;
+  padding: 0.2rem 1.4rem;
 }
 
 /* Tic Tac Toe Grid Layout & Styling */
@@ -49,35 +49,42 @@ body {
 
 /* Form Layout & Styling */
 #input {
-	display: flex;
-	flex-direction: column;
-	gap: 1rem;
-	justify-content: center;
-	align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
   width: 300px;
   height: 230px;
   position: absolute;
   top: 50%;
   left: 50%;
   padding: 2.1rem;
-	transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
 }
 
-.start-game-btn {
-  height: fit-content;
-  width: fit-content;
+fieldset {
+  display: flex;
+  gap: 0.2rem;
+  flex-direction: column;
+}
+
+#content {
+  margin-top: 150px;
+  margin-bottom: 20px;
+}
+
+/* Form Buttons Layout & Styling */
+.buttons-container {
+	display: flex;
+	gap: 1rem;
+}
+
+.start-game-btn,
+.cancel-form-btn {
   display: flex;
   justify-self: center;
   padding: 0.5rem 1.2rem;
 }
 
-fieldset {
-	display: flex;
-	gap: 0.2rem;
-	flex-direction: column;
-}
-#content {
-  margin-top: 150px;
-  margin-bottom: 20px;
-}
 
