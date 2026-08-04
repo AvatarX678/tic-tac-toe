@@ -168,6 +168,12 @@ document.querySelector(".form-area").addEventListener("submit", (e) => {
 
   const player1name = document.querySelector("#player1name").value;
   const player2name = document.querySelector("#player2name").value;
+
+  if (player1name === "" || player2name === "") {
+    alert("Please enter player names!");
+    return;
+  }
+
   player1 = player(player1name, "X");
   player2 = player(player2name, "O");
   currentplayer = player1;
