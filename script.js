@@ -135,7 +135,7 @@ const inputname = (() => {
 
 const playangain = () => {
   const form = document.getElementById("name");
-  if (winning !== "" || winning === "DRAW") {
+  if (winning !== "") {
     form.reset();
     winning = "";
     const cube = document.querySelectorAll(".cube").forEach((cube) => {

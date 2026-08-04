@@ -22,7 +22,7 @@ body{
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color:gray;
+    background-color:rgba(185, 177, 177, 0.329);
 }
 #content{
     margin-top: 150px;
