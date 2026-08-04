@@ -156,12 +156,6 @@ const playround = (() => {
   });
 })();
 
-// const input = document.getElementById("input");
-// const play = () => {
-//   input.showModal();
-//   playangain();
-// };
-
 // Play form button event listener
 document.querySelector(".form-area").addEventListener("submit", (e) => {
   e.preventDefault();
