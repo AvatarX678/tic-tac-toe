@@ -66,7 +66,7 @@ document.querySelector(".play-btn").addEventListener("click", () => {
   cancelButton.classList.add("cancel-form-btn");
   cancelButton.setAttribute("type", "button");
 
-  buttonsContainer.append(cancelButton, submitButton)
+  buttonsContainer.append(cancelButton, submitButton);
 
   dialog.appendChild(buttonsContainer);
 
@@ -75,10 +75,10 @@ document.querySelector(".play-btn").addEventListener("click", () => {
 
 // Cancel button event listener
 document.querySelector(".form-area").addEventListener("click", (e) => {
-  if(e.target.matches(".cancel-form-btn")) {
+  if (e.target.matches(".cancel-form-btn")) {
     document.querySelector(".form-area").replaceChildren();
   }
-})
+});
 
 const gameboard = (() => {
   let board = ["", "", "", "", "", "", "", "", ""];
@@ -117,12 +117,14 @@ const checkwinning = () => {
       if (disable) {
         return;
       } else if (gameboard.board[(a, b, c)] === "X") {
-        alert(`selamat anda menang ${currentplayer.pname()}`);
+        alert(`Congratulations ${currentplayer.pname()}, you won!
+Please click play game to play again!`);
         winning = currentplayer;
         disable = true;
         return { winning };
       } else {
-        alert(`selamat anda menang ${currentplayer.pname()}`);
+        alert(`Congratulations ${currentplayer.pname()}, you won!
+Please click play game to play again!`);
         winning = currentplayer;
         disable = true;
         return { winning };
