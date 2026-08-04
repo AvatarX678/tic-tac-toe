@@ -47,7 +47,7 @@ document.querySelector(".play-btn").addEventListener("click", () => {
   label2.innerText = "Player 2 Name:";
 
   const input2 = document.createElement("input");
-  input2.id= "player2name";
+  input2.id = "player2name";
   input2.setAttribute("type", "text");
   input2.setAttribute("placeholder", "Enter player 2 name");
   fieldset2.append(label2, input2);
@@ -156,29 +156,28 @@ const playround = (() => {
   });
 })();
 
-const input = document.getElementById("input");
+// const input = document.getElementById("input");
 // const play = () => {
 //   input.showModal();
 //   playangain();
 // };
 
-const inputname = (() => {
-  const form = document.getElementById("name");
+// Play form button event listener
+document.querySelector(".form-area").addEventListener("submit", (e) => {
+  e.preventDefault();
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    const data = new FormData(form);
-    player1 = player(data.get("player1"), "X");
-    player2 = player(data.get("player2"), "O");
-    currentplayer = player1;
-    let namep1 = (document.getElementById("namep1").textContent =
-      `PLAYER 1 : ${player1.pname()}`);
-    let namep2 = (document.getElementById("namep2").textContent =
-      `PLAYER 2 : ${player2.pname()}`);
+  const player1name = document.querySelector("#player1name").value;
+  const player2name = document.querySelector("#player2name").value;
+  player1 = player(player1name, "X");
+  player2 = player(player2name, "O");
+  currentplayer = player1;
+  let namep1 = (document.getElementById("namep1").textContent =
+    `PLAYER 1 : ${player1.pname()}`);
+  let namep2 = (document.getElementById("namep2").textContent =
+    `PLAYER 2 : ${player2.pname()}`);
 
-    input.close();
-  });
-})();
+  document.querySelector(".form-area").replaceChildren();
+});
 
 const playangain = () => {
   const form = document.getElementById("name");
