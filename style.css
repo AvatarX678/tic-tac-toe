@@ -5,6 +5,11 @@
   box-sizing: border-box;
 }
 
+/* Utilities */
+fieldset {
+	border: none;
+}
+
 /* Tic Tac Toe Grid Layout & Styling */
 #game {
   display: grid;
