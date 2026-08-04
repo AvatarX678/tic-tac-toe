@@ -1,33 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="script.js" defer></script>
-    <link rel="stylesheet" href="style.css"/>
+    <link rel="stylesheet" href="style.css" />
     <title>TIC TAC TOE</title>
-</head>
-<body>
-  <div id="content">
-    <h4 id="namep1">PLAYER 1 :</h4>
-    <div id="game"></div>
-    <h4 id="namep2">PLAYER 2 :</h4>
-    
-  </div>
-  <button onclick="play()" id="play">PLAY</button>
+  </head>
+  <body>
+    <div id="content">
+      <h4 id="namep1">PLAYER 1 :</h4>
+      <div id="game"></div>
+      <h4 id="namep2">PLAYER 2 :</h4>
+    </div>
+
+    <button class="play-btn" onclick="play()" id="play">PLAY</button>
+
     <form id="name">
-     <dialog id="input">
-      <fieldset>
-        <label for="player1name">Player 1 Name:</label>
-        <input id="player1name" type="text" name="player1" placeholder="Enter player 1 name"/>
-      </fieldset>
-      <fieldset>
-        <label for="player2name">Player 2 Name:</label>
-        <input id="player2name" type="text" name="player2" placeholder="Enter player 2 name"/>
-      </fieldset>
-      <button class="start-game-btn" type="submit">Play!</button>
-    </dialog>
+      <dialog id="input">
+        <fieldset>
+          <label for="player1name">Player 1 Name:</label>
+          <input
+            id="player1name"
+            type="text"
+            name="player1"
+            placeholder="Enter player 1 name"
+          />
+        </fieldset>
+        <fieldset>
+          <label for="player2name">Player 2 Name:</label>
+          <input
+            id="player2name"
+            type="text"
+            name="player2"
+            placeholder="Enter player 2 name"
+          />
+        </fieldset>
+        <button class="start-game-btn" type="submit">Play!</button>
+      </dialog>
     </form>
-    
-</body>
+  </body>
 </html>
