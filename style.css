@@ -10,6 +10,11 @@ fieldset {
   border: none;
 }
 
+#namep1, #namep2 {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
 /* Page Layout */
 body {
   font-size: 16px;
@@ -23,6 +28,7 @@ body {
 }
 
 /* Tic Tac Toe Grid Layout & Styling */
+
 /* Make the board bigger and center it better */
 #game {
   display: grid;
