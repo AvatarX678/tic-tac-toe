@@ -101,7 +101,7 @@ document.querySelector(".play-btn").addEventListener("click", () => {
     document.querySelectorAll(".cube").forEach((cube) => (cube.innerText = ""));
   }
 
-  // Render form dynamically (or call .showModal() if using native <dialog>)
+  // Render form dynamically
   const formArea = document.querySelector(".form-area");
   formArea.innerHTML = `
     <form id="name">
