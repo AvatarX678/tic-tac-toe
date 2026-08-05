@@ -1,10 +1,22 @@
-let player1;
-let player2;
-let currentplayer;
+// --- State Variables ---
+let player1, player2, currentplayer;
 let disable = false;
 let winning = "";
 let hasPlayed = false;
 
+// --- Player Factory ---
+const player = (name, marker) => ({ name, marker });
+
+// --- Gameboard Module ---
+const gameboard = (() => {
+  const board = ["", "", "", "", "", "", "", "", ""];
+  const placemarker = (index, marker) => (board[index] = marker);
+  const reset = () => board.fill("");
+
+  return { board, placemarker, reset };
+})();
+
+// --- DOM Grid Initialization ---
 const grid = (() => {
   const display = document.getElementById("game");
   for (let i = 0; i <= 8; i++) {
@@ -17,208 +29,127 @@ const grid = (() => {
   }
 })();
 
-// Generate Form
-document.querySelector(".play-btn").addEventListener("click", () => {
-  if (hasPlayed) return;
-
-  if (winning !== "") {
-    gameboard.board.fill("");
-    player1 = undefined;
-    player1 = undefined;
-    winning = "";
-    document.querySelectorAll(".cube").forEach((cube) => {
-      cube.innerText = "";
-    });
-    disable = false;
-  }
-  const form = document.createElement("form");
-  form.id = "name";
-
-  const dialog = document.createElement("dialog");
-  dialog.id = "input";
-  form.appendChild(dialog);
-
-  // Fieldset 1 Data
-  const fieldset1 = document.createElement("fieldset");
-  dialog.appendChild(fieldset1);
-  const label1 = document.createElement("label");
-  label1.innerText = "Player 1 Name:";
-  label1.setAttribute("for", "player1name");
-
-  const input1 = document.createElement("input");
-  input1.id = "player1name";
-  input1.setAttribute("type", "text");
-  input1.setAttribute("placeholder", "Enter player 1 name");
-  fieldset1.append(label1, input1);
-
-  // Fieldset 2 Data
-  const fieldset2 = document.createElement("fieldset");
-  dialog.appendChild(fieldset2);
-
-  const label2 = document.createElement("label");
-  label2.setAttribute("for", "player2name");
-  label2.innerText = "Player 2 Name:";
-
-  const input2 = document.createElement("input");
-  input2.id = "player2name";
-  input2.setAttribute("type", "text");
-  input2.setAttribute("placeholder", "Enter player 2 name");
-  fieldset2.append(label2, input2);
-
-  // Buttons Container
-  const buttonsContainer = document.createElement("div");
-  buttonsContainer.classList.add("buttons-container");
-
-  const submitButton = document.createElement("button");
-  submitButton.innerText = "Play!";
-  submitButton.classList.add("start-game-btn");
-  submitButton.setAttribute("type", "submit");
-
-  const cancelButton = document.createElement("button");
-  cancelButton.innerText = "Cancel";
-  cancelButton.classList.add("cancel-form-btn");
-  cancelButton.setAttribute("type", "button");
-
-  buttonsContainer.append(cancelButton, submitButton);
-
-  dialog.appendChild(buttonsContainer);
-
-  document.querySelector(".form-area").appendChild(form);
-});
-
-// Cancel button event listener
-document.querySelector(".form-area").addEventListener("click", (e) => {
-  if (e.target.matches(".cancel-form-btn")) {
-    document.querySelector(".form-area").replaceChildren();
-  }
-});
-
-const gameboard = (() => {
-  let board = ["", "", "", "", "", "", "", "", ""];
-  const placemarker = (index, marker) => {
-    return (board[index] = marker);
-  };
-
-  return { board, placemarker };
-})();
-
-const player = (name, marker) => {
-  const pname = () => name;
-  const pmarker = () => marker;
-  return { pname, pmarker };
-};
-
+// --- Game Logic Functions ---
 const checkwinning = () => {
   const winninglist = [
-    [0, 1, 2],
-    [3, 4, 5],
-    [6, 7, 8],
-    [0, 3, 6],
-    [2, 5, 8],
-    [1, 4, 7],
-    [0, 4, 8],
-    [2, 4, 6],
+    [0, 1, 2], [3, 4, 5], [6, 7, 8], // Rows
+    [0, 3, 6], [1, 4, 7], [2, 5, 8], // Columns
+    [0, 4, 8], [2, 4, 6]             // Diagonals
   ];
 
-  for (let i = 0; i < winninglist.length; i++) {
-    const [a, b, c] = winninglist[i];
+  for (const [a, b, c] of winninglist) {
     if (
       gameboard.board[a] !== "" &&
-      gameboard.board[b] == gameboard.board[a] &&
-      gameboard.board[c] == gameboard.board[a]
+      gameboard.board[a] === gameboard.board[b] &&
+      gameboard.board[a] === gameboard.board[c]
     ) {
-      if (disable) {
-        return;
-      } else if (gameboard.board[(a, b, c)] === "X") {
-        alert(`Congratulations ${currentplayer.pname()}, you won!
-Please click play game button to play again!`);
-        winning = currentplayer;
-        disable = true;
-        hasPlayed = false;
-        return { winning };
-      } else {
-        alert(`Congratulations ${currentplayer.pname()}, you won!
-Please click play game button to play again!`);
-        winning = currentplayer;
-        disable = true;
-        hasPlayed = false;
-        return { winning };
-      }
+      alert(`Congratulations ${currentplayer.name}, you won!\nPlease click play game button to play again!`);
+      winning = currentplayer;
+      disable = true;
+      hasPlayed = false;
+      return;
     }
   }
+
+  // Draw check
   if (gameboard.board.every((item) => item !== "")) {
-    alert(`This is a DRAW!
-Please click play game button to play again!`);
+    alert(`This is a DRAW!\nPlease click play game button to play again!`);
     disable = true;
     winning = "DRAW";
-  }
-  if (winning !== "") {
     hasPlayed = false;
   }
 };
 
 const switchplayer = () => {
-  if (currentplayer == player1) {
-    currentplayer = player2;
-  } else {
-    currentplayer = player1;
-  }
+  currentplayer = currentplayer === player1 ? player2 : player1;
 };
 
+// --- Round Interaction ---
 const playround = (() => {
-  const cube = document.querySelectorAll(".cube");
+  const cubes = document.querySelectorAll(".cube");
 
-  cube.forEach((cube) => {
+  cubes.forEach((cube) => {
     cube.addEventListener("click", function () {
-      if (!hasPlayed) return;
-      if (currentplayer == player1) {
-        if (disable || gameboard.board[Number(this.dataset.number)] !== "") {
-          return;
-        }
+      const index = Number(this.dataset.number);
 
-        gameboard.placemarker(Number(this.dataset.number), player1.pmarker());
-        this.textContent = player1.pmarker();
-        setTimeout(() => {
-          checkwinning();
-          switchplayer();
-        }, 10);
-      } else {
-        if (disable || gameboard.board[Number(this.dataset.number)] !== "") {
-          return;
-        }
+      if (!hasPlayed || disable || gameboard.board[index] !== "") return;
 
-        gameboard.placemarker(Number(this.dataset.number), player2.pmarker());
-        this.textContent = player2.pmarker();
-        setTimeout(() => {
-          checkwinning();
-          switchplayer();
-        }, 10);
-      }
+      // Place mark
+      gameboard.placemarker(index, currentplayer.marker);
+      this.textContent = currentplayer.marker;
+
+      // Defer win check slightly so UI updates visually first
+      setTimeout(() => {
+        checkwinning();
+        if (!disable) switchplayer();
+      }, 10);
     });
   });
 })();
 
-// Play form button event listener
-document.querySelector(".form-area").addEventListener("submit", (e) => {
+// --- Event Listeners ---
+
+// Play Button: Reset board state & display form
+document.querySelector(".play-btn").addEventListener("click", () => {
+  if (hasPlayed) return;
+
+  // Reset state if starting fresh after a finished game
+  if (winning !== "") {
+    gameboard.reset();
+    winning = "";
+    disable = false;
+    document.querySelectorAll(".cube").forEach((cube) => (cube.innerText = ""));
+  }
+
+  // Render form dynamically (or call .showModal() if using native <dialog>)
+  const formArea = document.querySelector(".form-area");
+  formArea.innerHTML = `
+    <form id="name">
+      <dialog id="input" open>
+        <fieldset>
+          <label for="player1name">Player 1 Name:</label>
+          <input id="player1name" type="text" placeholder="Enter player 1 name" required />
+        </fieldset>
+        <fieldset>
+          <label for="player2name">Player 2 Name:</label>
+          <input id="player2name" type="text" placeholder="Enter player 2 name" required />
+        </fieldset>
+        <div class="buttons-container">
+          <button type="button" class="cancel-form-btn">Cancel</button>
+          <button type="submit" class="start-game-btn">Play!</button>
+        </div>
+      </dialog>
+    </form>
+  `;
+});
+
+// Form Submission & Cancel Delegation
+const formArea = document.querySelector(".form-area");
+
+formArea.addEventListener("click", (e) => {
+  if (e.target.matches(".cancel-form-btn")) {
+    formArea.replaceChildren();
+  }
+});
+
+formArea.addEventListener("submit", (e) => {
   e.preventDefault();
 
-  hasPlayed = true;
+  const player1name = document.querySelector("#player1name").value.trim();
+  const player2name = document.querySelector("#player2name").value.trim();
 
-  const player1name = document.querySelector("#player1name").value;
-  const player2name = document.querySelector("#player2name").value;
-
-  if (player1name === "" || player2name === "") {
-    alert("Please enter player names!");
+  if (!player1name || !player2name) {
+    alert("Please enter both player names!");
     return;
   }
 
   player1 = player(player1name, "X");
   player2 = player(player2name, "O");
   currentplayer = player1;
-  let namep1 = (document.getElementById("namep1").textContent =
-    `PLAYER 1 : ${player1.pname()}`);
-  let namep2 = (document.getElementById("namep2").textContent =
-    `PLAYER 2 : ${player2.pname()}`);
+  hasPlayed = true;
 
-  document.querySelector(".form-area").replaceChildren();
+  document.getElementById("namep1").textContent = `PLAYER 1 : ${player1.name}`;
+  document.getElementById("namep2").textContent = `PLAYER 2 : ${player2.name}`;
+
+  formArea.replaceChildren();
 });
