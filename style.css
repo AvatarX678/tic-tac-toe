@@ -23,19 +23,46 @@ body {
 }
 
 /* Tic Tac Toe Grid Layout & Styling */
+/* Make the board bigger and center it better */
 #game {
   display: grid;
+  justify-items: center;
+  align-items: center;
   grid-template-columns: repeat(3, 1fr);
-  width: 150px;
-  height: 150px;
-  border: 2px solid black;
+  width: 300px; /* Doubled the size */
+  height: 300px;
+  gap: 5px; /* Adds space between squares instead of borders */
+  background-color: #333; /* Dark background shines through the gap to act as grid lines */
+  border-radius: 10px;
+  padding: 5px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); /* Modern shadow */
 }
+
+/* Style the cubes to look like buttons */
 .cube {
+  padding: 2rem;
   box-sizing: border-box;
-  border: 1px solid black;
-  font-size: 40px;
+  background-color: #fff; /* White squares */
+  border-radius: 5px;
+  font-size: 80px; /* Bigger text */
+  font-family: sans-serif;
+  font-weight: bold;
+  color: #2c3e50;
   display: flex;
   justify-content: center;
+  align-items: center;
+  cursor: pointer; /* Changes mouse to a pointer hand */
+  transition: background-color 0.2s ease, transform 0.1s ease; /* Smooth hover */
+}
+
+/* Add a hover effect for empty squares */
+.cube:empty:hover {
+  background-color: #e2e8f0;
+}
+
+/* Tiny pop effect when clicking */
+.cube:active {
+  transform: scale(0.95);
 }
 
 /* Form Layout & Styling */
