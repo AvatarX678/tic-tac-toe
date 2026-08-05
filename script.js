@@ -19,63 +19,71 @@ const grid = (() => {
 
 // Generate Form
 document.querySelector(".play-btn").addEventListener("click", () => {
-  if (hasPlayed) {
-    return;
-  } else {
-    const form = document.createElement("form");
-    form.id = "name";
+  if (hasPlayed) return;
 
-    const dialog = document.createElement("dialog");
-    dialog.id = "input";
-    form.appendChild(dialog);
-
-    // Fieldset 1 Data
-    const fieldset1 = document.createElement("fieldset");
-    dialog.appendChild(fieldset1);
-    const label1 = document.createElement("label");
-    label1.innerText = "Player 1 Name:";
-    label1.setAttribute("for", "player1name");
-
-    const input1 = document.createElement("input");
-    input1.id = "player1name";
-    input1.setAttribute("type", "text");
-    input1.setAttribute("placeholder", "Enter player 1 name");
-    fieldset1.append(label1, input1);
-
-    // Fieldset 2 Data
-    const fieldset2 = document.createElement("fieldset");
-    dialog.appendChild(fieldset2);
-
-    const label2 = document.createElement("label");
-    label2.setAttribute("for", "player2name");
-    label2.innerText = "Player 2 Name:";
-
-    const input2 = document.createElement("input");
-    input2.id = "player2name";
-    input2.setAttribute("type", "text");
-    input2.setAttribute("placeholder", "Enter player 2 name");
-    fieldset2.append(label2, input2);
-
-    // Buttons Container
-    const buttonsContainer = document.createElement("div");
-    buttonsContainer.classList.add("buttons-container");
-
-    const submitButton = document.createElement("button");
-    submitButton.innerText = "Play!";
-    submitButton.classList.add("start-game-btn");
-    submitButton.setAttribute("type", "submit");
-
-    const cancelButton = document.createElement("button");
-    cancelButton.innerText = "Cancel";
-    cancelButton.classList.add("cancel-form-btn");
-    cancelButton.setAttribute("type", "button");
-
-    buttonsContainer.append(cancelButton, submitButton);
-
-    dialog.appendChild(buttonsContainer);
-
-    document.querySelector(".form-area").appendChild(form);
+  if (winning !== "") {
+    gameboard.board.fill("");
+    player1 = undefined;
+    player1 = undefined;
+    winning = "";
+    document.querySelectorAll(".cube").forEach((cube) => {
+      cube.innerText = "";
+    });
+    disable = false;
   }
+  const form = document.createElement("form");
+  form.id = "name";
+
+  const dialog = document.createElement("dialog");
+  dialog.id = "input";
+  form.appendChild(dialog);
+
+  // Fieldset 1 Data
+  const fieldset1 = document.createElement("fieldset");
+  dialog.appendChild(fieldset1);
+  const label1 = document.createElement("label");
+  label1.innerText = "Player 1 Name:";
+  label1.setAttribute("for", "player1name");
+
+  const input1 = document.createElement("input");
+  input1.id = "player1name";
+  input1.setAttribute("type", "text");
+  input1.setAttribute("placeholder", "Enter player 1 name");
+  fieldset1.append(label1, input1);
+
+  // Fieldset 2 Data
+  const fieldset2 = document.createElement("fieldset");
+  dialog.appendChild(fieldset2);
+
+  const label2 = document.createElement("label");
+  label2.setAttribute("for", "player2name");
+  label2.innerText = "Player 2 Name:";
+
+  const input2 = document.createElement("input");
+  input2.id = "player2name";
+  input2.setAttribute("type", "text");
+  input2.setAttribute("placeholder", "Enter player 2 name");
+  fieldset2.append(label2, input2);
+
+  // Buttons Container
+  const buttonsContainer = document.createElement("div");
+  buttonsContainer.classList.add("buttons-container");
+
+  const submitButton = document.createElement("button");
+  submitButton.innerText = "Play!";
+  submitButton.classList.add("start-game-btn");
+  submitButton.setAttribute("type", "submit");
+
+  const cancelButton = document.createElement("button");
+  cancelButton.innerText = "Cancel";
+  cancelButton.classList.add("cancel-form-btn");
+  cancelButton.setAttribute("type", "button");
+
+  buttonsContainer.append(cancelButton, submitButton);
+
+  dialog.appendChild(buttonsContainer);
+
+  document.querySelector(".form-area").appendChild(form);
 });
 
 // Cancel button event listener
@@ -126,12 +134,14 @@ const checkwinning = () => {
 Please click play game button to play again!`);
         winning = currentplayer;
         disable = true;
+        hasPlayed = false;
         return { winning };
       } else {
         alert(`Congratulations ${currentplayer.pname()}, you won!
 Please click play game button to play again!`);
         winning = currentplayer;
         disable = true;
+        hasPlayed = false;
         return { winning };
       }
     }
@@ -141,6 +151,9 @@ Please click play game button to play again!`);
 Please click play game button to play again!`);
     disable = true;
     winning = "DRAW";
+  }
+  if (winning !== "") {
+    hasPlayed = false;
   }
 };
 
