@@ -10,11 +10,6 @@ fieldset {
   border: none;
 }
 
-button {
-  border-radius: 8px;
-  cursor: pointer;
-}
-
 /* Page Layout */
 body {
   font-size: 16px;
@@ -25,10 +20,6 @@ body {
   background-color: rgba(185, 177, 177, 0.329);
   width: 100vw;
   height: 100vh;
-}
-
-.play-btn {
-  padding: 0.2rem 1.4rem;
 }
 
 /* Tic Tac Toe Grid Layout & Styling */
@@ -74,17 +65,37 @@ fieldset {
   margin-bottom: 20px;
 }
 
-/* Form Buttons Layout & Styling */
-.buttons-container {
-	display: flex;
-	gap: 1rem;
+/* Buttons Layout & Styling */
+button {
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: all 0.2s ease; /* Smooth transitions */
 }
 
-.start-game-btn,
+.play-btn, .start-game-btn {
+  background-color: #3b82f6; /* Modern blue */
+  color: white;
+  padding: 0.8rem 2rem;
+  box-shadow: 0 4px 6px rgba(59, 130, 246, 0.3);
+}
+
+.play-btn:hover, .start-game-btn:hover {
+  background-color: #2563eb;
+  transform: translateY(-2px); /* Lifts the button up slightly */
+  box-shadow: 0 6px 12px rgba(59, 130, 246, 0.4);
+}
+
 .cancel-form-btn {
-  display: flex;
-  justify-self: center;
-  padding: 0.5rem 1.2rem;
+  background-color: #ef4444; /* Modern red */
+  color: white;
+  padding: 0.8rem 1.5rem;
+}
+
+.cancel-form-btn:hover {
+  background-color: #dc2626;
 }
 
 
