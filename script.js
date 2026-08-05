@@ -178,8 +178,10 @@ const playround = (() => {
 
         gameboard.placemarker(Number(this.dataset.number), player1.pmarker());
         this.textContent = player1.pmarker();
-        checkwinning();
-        switchplayer();
+        setTimeout(() => {
+          checkwinning();
+          switchplayer();
+        }, 10);
       } else {
         if (disable || gameboard.board[Number(this.dataset.number)] !== "") {
           return;
@@ -187,8 +189,10 @@ const playround = (() => {
 
         gameboard.placemarker(Number(this.dataset.number), player2.pmarker());
         this.textContent = player2.pmarker();
-        checkwinning();
-        switchplayer();
+        setTimeout(() => {
+          checkwinning();
+          switchplayer();
+        }, 10);
       }
     });
   });
