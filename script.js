@@ -1,150 +1,155 @@
-let player1;
-let player2;
-let currentplayer ;
-let disable = false
-let winning =""
-const grid=(()=> {
-  const display = document.getElementById("game")
-  for(let i= 0 ; i<=8; i++){
+// --- State Variables ---
+let player1, player2, currentplayer;
+let disable = false;
+let winning = "";
+let hasPlayed = false;
+
+// --- Player Factory ---
+const player = (name, marker) => ({ name, marker });
+
+// --- Gameboard Module ---
+const gameboard = (() => {
+  const board = ["", "", "", "", "", "", "", "", ""];
+  const placemarker = (index, marker) => (board[index] = marker);
+  const reset = () => board.fill("");
+
+  return { board, placemarker, reset };
+})();
+
+// --- DOM Grid Initialization ---
+const grid = (() => {
+  const display = document.getElementById("game");
+  for (let i = 0; i <= 8; i++) {
     const cube = document.createElement("div");
-    cube.dataset.number= i
-    cube.className= "cube"
-    cube.style.width= "50px";
-    cube.style.height="50px";
+    cube.dataset.number = i;
+    cube.className = "cube";
+    cube.style.width = "50px";
+    cube.style.height = "50px";
     display.appendChild(cube);
   }
 })();
 
+// --- Game Logic Functions ---
+const checkwinning = () => {
+  const winninglist = [
+    [0, 1, 2], [3, 4, 5], [6, 7, 8], // Rows
+    [0, 3, 6], [1, 4, 7], [2, 5, 8], // Columns
+    [0, 4, 8], [2, 4, 6]             // Diagonals
+  ];
 
-const gameboard =(()=>{
-let board = ["","","","","","","","",""];
-const placemarker = (index,marker)=>{
-    return board[index] = marker
+  for (const [a, b, c] of winninglist) {
+    if (
+      gameboard.board[a] !== "" &&
+      gameboard.board[a] === gameboard.board[b] &&
+      gameboard.board[a] === gameboard.board[c]
+    ) {
+      alert(`Congratulations ${currentplayer.name}, you won!\nPlease click play game button to play again!`);
+      winning = currentplayer;
+      disable = true;
+      hasPlayed = false;
+      return;
+    }
+  }
+
+  // Draw check
+  if (gameboard.board.every((item) => item !== "")) {
+    alert(`This is a DRAW!\nPlease click play game button to play again!`);
+    disable = true;
+    winning = "DRAW";
+    hasPlayed = false;
+  }
 };
 
-return {board,placemarker}
+const switchplayer = () => {
+  currentplayer = currentplayer === player1 ? player2 : player1;
+};
+
+// --- Round Interaction ---
+const playround = (() => {
+  const cubes = document.querySelectorAll(".cube");
+
+  cubes.forEach((cube) => {
+    cube.addEventListener("click", function () {
+      const index = Number(this.dataset.number);
+
+      if (!hasPlayed || disable || gameboard.board[index] !== "") return;
+
+      // Place mark
+      gameboard.placemarker(index, currentplayer.marker);
+      this.textContent = currentplayer.marker;
+
+      // Defer win check slightly so UI updates visually first
+      setTimeout(() => {
+        checkwinning();
+        if (!disable) switchplayer();
+      }, 10);
+    });
+  });
 })();
 
-const player =(name,marker)=>{ 
-  
-   const pname= () => name;
-   const pmarker =() => marker;
-    return {pname,pmarker}
-}
+// --- Event Listeners ---
 
-const checkwinning= ()=>{
-  const winninglist = [
-    [0,1,2],[3,4,5],[6,7,8],
-    [0,3,6],[2,5,8],[1,4,7],
-    [0,4,8],[2,4,6]
-  ]
+// Play Button: Reset board state & display form
+document.querySelector(".play-btn").addEventListener("click", () => {
+  if (hasPlayed) return;
 
-  for(let i= 0; i<winninglist.length; i++){
-    const [a, b ,c] = winninglist[i]
-    if(gameboard.board[a] !=="" &&
-       gameboard.board[b] == gameboard.board[a] &&
-       gameboard.board[c] == gameboard.board[a]){
-        if(disable){
-          return
-        }
-        else if(gameboard.board[a,b,c]=== "X" ){
-         alert(`selamat anda menang ${currentplayer.pname()}`)
-        winning = currentplayer
-        disable= true
-        return {winning}
-       }
-       else{
-        alert(`selamat anda menang ${currentplayer.pname()}`)
-        winning = currentplayer 
-        disable= true
-        return {winning}
-       }
-     }
-     
-  }
-  if(gameboard.board.every(item => item !== "") ){
-      alert(`DRAW`)
-      disable= true
-      winning= "DRAW"
-    }
-}
-       
-const switchplayer = ()=> {
-
-  if(currentplayer == player1){
-       currentplayer = player2
-   }
-  else{
-       currentplayer = player1
-    }
+  // Reset state if starting fresh after a finished game
+  if (winning !== "") {
+    gameboard.reset();
+    winning = "";
+    disable = false;
+    document.querySelectorAll(".cube").forEach((cube) => (cube.innerText = ""));
   }
 
-const playround = (()=>{
-    const cube = document.querySelectorAll(".cube");
+  // Render form dynamically
+  const formArea = document.querySelector(".form-area");
+  formArea.innerHTML = `
+    <form id="name">
+      <dialog id="input" open>
+        <fieldset>
+          <label for="player1name">Player 1 Name:</label>
+          <input id="player1name" type="text" placeholder="Enter player 1 name" required />
+        </fieldset>
+        <fieldset>
+          <label for="player2name">Player 2 Name:</label>
+          <input id="player2name" type="text" placeholder="Enter player 2 name" required />
+        </fieldset>
+        <div class="buttons-container">
+          <button type="button" class="cancel-form-btn">Cancel</button>
+          <button type="submit" class="start-game-btn">Play!</button>
+        </div>
+      </dialog>
+    </form>
+  `;
+});
 
-    cube.forEach((cube)=>{
-     cube.addEventListener("click", function(){
-      if(currentplayer== player1){
-        if(disable){
-          return 
-        }
-        else if(gameboard.board[Number(this.dataset.number)] !== ""){
-           return
-         }
-        gameboard.placemarker(Number(this.dataset.number),player1.pmarker())
-        this.textContent=player1.pmarker()
-        checkwinning()
-        switchplayer()
-      }
-      else{
-       if(disable){
-        return
-      }
-       else if (gameboard.board[Number(this.dataset.number)] !== ""){
-           return
-         }
-        gameboard.placemarker(Number(this.dataset.number),player2.pmarker())
-        this.textContent=player2.pmarker()
-        checkwinning()
-        switchplayer()
-      }
-     })
-   })   
-  })();
+// Form Submission & Cancel Delegation
+const formArea = document.querySelector(".form-area");
 
-   const input = document.getElementById("input")
-   const play = ()=>{
-    input.showModal()
-    playangain()
-   }
- 
-  const inputname = (()=>{
-   const form = document.getElementById("name");
-   
-   form.addEventListener("submit",function(e){
-    e.preventDefault();
-    const data = new FormData(form);
-    player1= player(data.get("player1"),"X");
-    player2 = player(data.get("player2"),"O" );
-    currentplayer = player1;
-    let namep1 = document.getElementById("namep1").textContent=`PLAYER 1 : ${player1.pname()}`
-    let namep2 = document.getElementById("namep2").textContent=`PLAYER 2 : ${player2.pname()}`
+formArea.addEventListener("click", (e) => {
+  if (e.target.matches(".cancel-form-btn")) {
+    formArea.replaceChildren();
+  }
+});
 
-    input.close()
-   })
-  })()
+formArea.addEventListener("submit", (e) => {
+  e.preventDefault();
 
-const playangain = ()=>{
-  const form = document.getElementById("name");
-  if(winning !==""|| winning === "DRAW"){
-    form.reset()
-    winning = ""
-    const cube = document.querySelectorAll(".cube").forEach((cube)=>{
-      cube.textContent=""
-    })
-    gameboard.board.fill("")
-    disable = false
-    
+  const player1name = document.querySelector("#player1name").value.trim();
+  const player2name = document.querySelector("#player2name").value.trim();
+
+  if (!player1name || !player2name) {
+    alert("Please enter both player names!");
+    return;
   }
 
-}
+  player1 = player(player1name, "X");
+  player2 = player(player2name, "O");
+  currentplayer = player1;
+  hasPlayed = true;
+
+  document.getElementById("namep1").textContent = `PLAYER 1 : ${player1.name}`;
+  document.getElementById("namep2").textContent = `PLAYER 2 : ${player2.name}`;
+
+  formArea.replaceChildren();
+});
