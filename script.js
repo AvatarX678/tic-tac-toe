@@ -3,6 +3,7 @@ let player2;
 let currentplayer;
 let disable = false;
 let winning = "";
+let hasPlayed = false;
 
 const grid = (() => {
   const display = document.getElementById("game");
@@ -18,6 +19,9 @@ const grid = (() => {
 
 // Generate Form
 document.querySelector(".play-btn").addEventListener("click", () => {
+  if(hasPlayed) {
+    return;
+  } else {
   const form = document.createElement("form");
   form.id = "name";
 
@@ -70,7 +74,7 @@ document.querySelector(".play-btn").addEventListener("click", () => {
 
   dialog.appendChild(buttonsContainer);
 
-  document.querySelector(".form-area").appendChild(form);
+  document.querySelector(".form-area").appendChild(form);}
 });
 
 // Cancel button event listener
@@ -121,14 +125,12 @@ const checkwinning = () => {
 Please click play game button to play again!`);
         winning = currentplayer;
         disable = true;
-        cube.innerText = "";
         return { winning };
       } else {
         alert(`Congratulations ${currentplayer.pname()}, you won!
 Please click play game button to play again!`);
         winning = currentplayer;
         disable = true;
-cube.innerText = "";
         return { winning };
       }
     }
@@ -154,6 +156,7 @@ const playround = (() => {
 
   cube.forEach((cube) => {
     cube.addEventListener("click", function () {
+      if(!hasPlayed) return;
       if (currentplayer == player1) {
         if (disable) {
           return;
@@ -182,6 +185,8 @@ const playround = (() => {
 // Play form button event listener
 document.querySelector(".form-area").addEventListener("submit", (e) => {
   e.preventDefault();
+
+  hasPlayed = true;
 
   const player1name = document.querySelector("#player1name").value;
   const player2name = document.querySelector("#player2name").value;
